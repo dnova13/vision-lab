@@ -37,6 +37,15 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["common"]
+# 단계 폴더 안에서 바로 import하는 모듈들
+known-local-folder = [
+    "lip_dataset", "lip_model", "hand_logic", "angle", "squat_counter", "controller",
+    "pose_detector", "gesture_detector", "renderer", "recorder", "settings",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "06_word_classify", "07_hand_gesture", "08_squat_counter"]
 addopts = "--import-mode=importlib"
+markers = ["slow: 학습이 들어가서 오래 걸리는 테스트"]
