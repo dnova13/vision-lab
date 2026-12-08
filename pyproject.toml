@@ -38,4 +38,5 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "06_word_classify", "08_squat_counter"]
+testpaths = ["tests", "06_word_classify", "07_hand_gesture", "08_squat_counter"]
+addopts = "--import-mode=importlib"
