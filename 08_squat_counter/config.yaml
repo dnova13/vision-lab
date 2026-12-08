@@ -1,0 +1,27 @@
+# 스쿼트 카운터 설정 (코드 수정 없이 값만 바꿔서 조정)
+
+squat:
+  down_angle: 100       # 무릎 각도가 이 값 이하로 내려가면 '앉음(DOWN)'
+  up_angle: 160         # DOWN 상태에서 이 값 이상으로 올라오면 '1회' (히스테리시스 구간: 100~160)
+  shallow_angle: 135    # 이보다는 내려갔지만 down_angle까지 못 가고 올라오면 "더 앉으세요"
+  max_torso_lean: 50    # 상체가 수직에서 이 각도 이상 숙여지면 "상체를 세우세요"
+  min_visibility: 0.5   # 엉덩이·무릎·발목 가시성이 이보다 낮으면 판정하지 않음
+  smoothing: 0.5        # 각도 지수 이동 평균 계수 (0=스무딩 없음, 1에 가까울수록 부드러움)
+  feedback_seconds: 2.0 # 피드백 문구를 화면에 유지하는 시간
+
+gesture:
+  min_score: 0.6        # 제스처 최소 신뢰도
+  required_frames: 6    # 같은 제스처가 연속으로 이만큼 나와야 명령 확정
+  cooldown_s: 1.5       # 같은 명령을 다시 받기까지 대기 시간
+  every_n_frames: 2     # N프레임마다 제스처 인식 (연산 절약)
+  mapping:              # MediaPipe 제스처 이름 → 명령
+    Open_Palm: start
+    Closed_Fist: pause
+    Thumb_Up: save_set
+
+pose:
+  model: pose_landmarker_lite.task  # lite(빠름) / full / heavy(정확)
+
+record:
+  csv: data/records.csv
+  output_dir: data/outputs/08_squat_counter

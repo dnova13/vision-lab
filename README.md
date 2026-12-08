@@ -97,7 +97,7 @@ curl -L -o models/gesture_recognizer.task https://storage.googleapis.com/mediapi
 curl -L -o models/pose_landmarker_lite.task https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task
 ```
 
-YOLO 가중치(`yolo11n.pt` 등)는 처음 실행할 때 자동으로 내려받습니다.
+YOLO 가중치(`models/yolo11n.pt` 등)는 처음 실행할 때 자동으로 내려받습니다.
 
 ### 3. Ollama 준비 (4단계)
 
@@ -108,10 +108,22 @@ ollama pull qwen3-vl:8b
 ### 4. 단계별 실행
 
 ```bash
-uv run python 01_frame_split/main.py
+uv run python 01_frame_split/main.py --record 3
+```
+
+```bash
+uv run python 08_squat_counter/main.py
 ```
 
 각 단계 폴더의 `README.md`에 실행 옵션과 확인 포인트가 있습니다.
+
+### 5. 테스트
+
+```bash
+uv run pytest
+```
+
+카메라 없이 순수 로직(입술 계산, 6단계 전처리·학습, 손 규칙, 디바운서, 스쿼트 판정)을 검증합니다.
 
 ---
 
