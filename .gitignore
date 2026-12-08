@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 모델 파일 (용량이 커서 커밋하지 않음)
+models/
+*.pt
+*.task
+
+# 데이터와 결과물
+data/
+
+# macOS
+.DS_Store
